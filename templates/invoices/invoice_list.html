@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Invoices - KPOS{% endblock %}
+{% block header %}Invoices{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="flex-between">
+        <form method="get" style="display: flex; gap: 10px;">
+            <input type="text" name="q" placeholder="Search invoices..." class="form-control" style="width: 300px;">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <a href="{% url 'invoice-create' %}" class="btn btn-primary">
+            <ion-icon name="add-outline"></ion-icon> Create Invoice
+        </a>
+    </div>
+
+    <table class="mt-4">
+        <thead>
+            <tr>
+                <th>Invoice #</th>
+                <th>Client</th>
+                <th>Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for invoice in invoices %}
+            <tr>
+                <td>{{ invoice.invoice_number }}</td>
+                <td>{{ invoice.client_name }}</td>
+                <td>{{ invoice.date_issued }}</td>
+                <td>{{ invoice.due_date }}</td>
+                <td>
+                    <span class="badge {{ invoice.get_status_class }}">
+                        {{ invoice.get_status_display }}
+                    </span>
+                </td>
+                <td>{{ invoice.total_amount }}</td>
+                <td>
+                    <a href="{% url 'invoice-detail' invoice.id %}" class="btn btn-primary"
+                        style="padding: 5px 10px; font-size: 0.8rem;">View</a>
+                    <a href="/api/invoices/{{ invoice.id }}/pdf/" class="btn"
+                        style="padding: 5px 10px; font-size: 0.8rem; background: #e5e7eb;">PDF</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No invoices found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

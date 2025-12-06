@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}POS - KPOS{% endblock %}
+{% block header %}Point of Sale{% endblock %}
+
+{% block content %}
+<div class="grid-2" style="grid-template-columns: 1.5fr 1fr; align-items: start;">
+    <!-- Left Column: Products -->
+    <div class="card" style="height: calc(100vh - 140px); overflow-y: auto;">
+        <div style="position: sticky; top: 0; background: white; padding-bottom: 10px; border-bottom: 1px solid #eee;">
+            <input type="text" id="productSearch" placeholder="Search products (Name, SKU, Barcode)..."
+                class="form-control" autofocus>
+        </div>
+
+        <div id="productList"
+            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 15px;">
+            <!-- Products will be loaded here via JS -->
+            <div style="text-align: center; color: grey;">Loading products...</div>
+        </div>
+    </div>
+
+    <!-- Right Column: Cart -->
+    <div class="card" style="height: calc(100vh - 140px); display: flex; flex-direction: column;">
+        <h3 style="margin-top: 0;">Cart</h3>
+
+        <div style="flex: 1; overflow-y: auto; border: 1px solid #eee; border-radius: 5px; margin-bottom: 10px;">
+            <table style="font-size: 0.9rem;">
+                <thead>
+                    <tr>
+                        <th style="padding: 5px;">Item</th>
+                        <th style="padding: 5px; width: 60px;">Qty</th>
+                        <th style="padding: 5px; text-align: right;">Total</th>
+                        <th style="padding: 5px; width: 30px;"></th>
+                    </tr>
+                </thead>
+                <tbody id="cartTableBody">
+                    <!-- Cart Items -->
+                </tbody>
+            </table>
+        </div>
+
+        <div style="background: #f9f9f9; padding: 10px; border-radius: 5px;">
+            <div class="form-group" style="margin-bottom: 5px;">
+                <label style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Discount:</span>
+                    <input type="number" id="discountInput" value="0" min="0" class="form-control"
+                        style="width: 80px; text-align: right; padding: 2px 5px;">
+                </label>
+            </div>
+            <div class="form-group" style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                    <span>Apply VAT (18%):</span>
+                    <input type="checkbox" id="vatToggle">
+                </label>
+            </div>
+            <div class="flex-between">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">0.00</span>
+            </div>
+            <div class="flex-between" style="color: #6b7280; font-size: 0.9rem;">
+                <span>Tax (18%):</span>
+                <span id="cartTax">0.00</span>
+            </div>
+            <div class="flex-between" style="font-size: 1.2rem; font-weight: bold; margin-top: 5px;">
+                <span>Total:</span>
+                <span id="cartTotal">0.00</span>
+            </div>
+
+            <button id="btnCheckout" class="btn btn-primary" style="width: 100%; margin-top: 15px; font-size: 1.1rem;">
+                Checkout <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+        </div>
+    </div>
+</div>
+
+{% csrf_token %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/pos.js' %}"></script>
+{% endblock %}

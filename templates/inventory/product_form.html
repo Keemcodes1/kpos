@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Manage Product - KPOS{% endblock %}
+{% block header %}{% if object %}Edit Product{% else %}Add Product{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="grid-2">
+            {% for field in form %}
+            <div class="form-group">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field.errors }}
+                <!-- Hacky way to add class to django form fields, better to use widget tweaks or custom tags, but this works for MVP -->
+                <div class="custom-field-wrapper">
+                    {{ field }}
+                </div>
+                {% if field.help_text %}
+                <small style="color: grey;">{{ field.help_text }}</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="mt-4 text-right">
+            <a href="{% url 'product-list' %}" class="btn" style="background: #e5e7eb; margin-right: 10px;">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Simple script to add form-control class to all inputs
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+        if (el.type !== 'checkbox' && el.type !== 'file') el.classList.add('form-control');
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .header,
+            .details,
+            table,
+            .text-right {
+                width: 100%;
+            }
+        }
+    </style>
+    <script>
+        window.onload = function () {
+            // Check if we are in fallback mode (not generating real PDF via backend)
+            // Ideally backend flags this, but for now we just print if loaded as HTML.
+            window.print();
+        }
+    </script>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Invoice: {{ invoice.invoice_number }}</h1>
+        <p>Date: {{ invoice.date_issued }}</p>
+    </div>
+    <div class="details">
+        <p><strong>To:</strong> {{ invoice.client_name }}</p>
+        <p><strong>Due Date:</strong> {{ invoice.due_date }}</p>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.description }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.unit_price }}</td>
+                <td>{{ item.line_total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div style="margin-top: 20px; text-align: right;">
+        <p>Subtotal: {{ invoice.subtotal }}</p>
+        <p>VAT ({{ invoice.vat_rate }}%): {{ invoice.vat_amount }}</p>
+        <p>Discount: {{ invoice.discount_amount }}</p>
+        <h3>Total: {{ invoice.total_amount }}</h3>
+    </div>
+</body>
+
+</html>

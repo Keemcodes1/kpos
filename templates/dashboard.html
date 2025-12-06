@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Dashboard - KPOS{% endblock %}
+{% block header %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="grid-4">
+    <div class="card" style="border-left: 5px solid #6366f1;">
+        <h4 style="margin:0; color:#6b7280;">Total Sales (Today)</h4>
+        <h2 style="margin:10px 0;">UGX {{ today_sales|intcomma }}</h2>
+    </div>
+    <div class="card" style="border-left: 5px solid #10b981;">
+        <h4 style="margin:0; color:#6b7280;">Completed Orders</h4>
+        <h2 style="margin:10px 0;">{{ today_orders_count }}</h2>
+    </div>
+    <div class="card" style="border-left: 5px solid #ef4444;">
+        <h4 style="margin:0; color:#6b7280;">Low Stock Items</h4>
+        <h2 style="margin:10px 0;">{{ low_stock_count }}</h2>
+    </div>
+    <div class="card" style="border-left: 5px solid #f59e0b;">
+        <h4 style="margin:0; color:#6b7280;">Total Products</h4>
+        <h2 style="margin:10px 0;">{{ total_products }}</h2>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <h3>Recent Sales</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ref</th>
+                    <th>Date</th>
+                    <th>User</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sale in recent_sales %}
+                <tr>
+                    <td>#{{ sale.id }}</td>
+                    <td>{{ sale.date_added|date:"H:i" }}</td>
+                    <td>{{ sale.user.username }}</td>
+                    <td>{{ sale.total_amount|intcomma }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No sales today.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="text-right mt-4">
+            <a href="{% url 'sale-list' %}" class="btn btn-primary">View All</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Stock Alerts</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Stock</th>
+                    <th>Reorder Level</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in low_stock_products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td style="color: red; font-weight: bold;">{{ product.stock_quantity }}</td>
+                    <td>{{ product.reorder_level }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No stock alerts.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="text-right mt-4">
+            <a href="{% url 'product-list' %}" class="btn btn-primary">Manage Inventory</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

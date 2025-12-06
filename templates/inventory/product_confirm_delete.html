@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Delete Product - KPOS{% endblock %}
+{% block header %}Delete Product{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+    <h3>Are you sure you want to delete "{{ object.name }}"?</h3>
+    <p>This action cannot be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mt-4">
+            <a href="{% url 'product-list' %}" class="btn" style="background: #e5e7eb; margin-right: 10px;">Cancel</a>
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

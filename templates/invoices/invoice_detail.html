@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Invoice {{ object.invoice_number }} - KPOS{% endblock %}
+{% block header %}Invoice Details{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <div class="flex-between" style="border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px;">
+        <div>
+            <h2 style="margin: 0; color: #6366f1;">{{ object.invoice_number }}</h2>
+            <p style="color: grey; margin: 5px 0;">Issued: {{ object.date_issued }}</p>
+        </div>
+        <div class="text-right">
+            <h3 style="margin: 0;">{{ object.client_name }}</h3>
+            <p style="margin: 5px 0;">Due: {{ object.due_date }}</p>
+            <span class="badge {{ object.get_status_class }}">{{ object.get_status_display }}</span>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th class="text-right">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in object.items.all %}
+            <tr>
+                <td>{{ item.description }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.unit_price }}</td>
+                <td class="text-right">{{ item.line_total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-right mt-4" style="font-size: 1rem;">
+        <p style="margin: 5px 0;">Subtotal: {{ object.subtotal }}</p>
+        <p style="margin: 5px 0;">VAT ({{ object.vat_rate }}%): ...</p>
+        <p style="margin: 5px 0;">Discount: {{ object.discount_amount }}</p>
+        <h2 style="margin-top: 10px;">Total: {{ object.total_amount }}</h2>
+    </div>
+
+    <div class="mt-4 flex-between">
+        <a href="{% url 'invoice-list' %}" class="btn" style="background: #e5e7eb;">Back</a>
+        <div>
+            <a href="/api/invoices/{{ object.id }}/pdf/" class="btn btn-primary">Download PDF</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

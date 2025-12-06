@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KPOS Inventory System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    {% if user.is_authenticated %}
+    <nav class="sidebar">
+        <div class="brand">KPOS</div>
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a href="{% url 'dashboard' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                    <ion-icon name="grid-outline"></ion-icon> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'pos' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'pos' %}active{% endif %}">
+                    <ion-icon name="cart-outline"></ion-icon> POS
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'product-list' %}" class="nav-link {% if 'product' in request.path %}active{% endif %}">
+                    <ion-icon name="cube-outline"></ion-icon> Inventory
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'invoice-list' %}" class="nav-link {% if 'invoice' in request.path %}active{% endif %}">
+                    <ion-icon name="document-text-outline"></ion-icon> Invoices
+                </a>
+            </li>
+        </ul>
+        <div style="margin-top: auto;">
+            <li class="nav-item">
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-link"
+                        style="background:none; border:none; width:100%; text-align:left; cursor:pointer;">
+                        <ion-icon name="log-out-outline"></ion-icon> Logout
+                    </button>
+                </form>
+            </li>
+        </div>
+    </nav>
+    <main class="main-content">
+        <header class="header">
+            <h2>{% block header %}{% endblock %}</h2>
+            <div class="user-info">
+                <span>{{ user.username }} ({{ user.role }})</span>
+            </div>
+        </header>
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="card" style="background: #e0f7fa; color: #006064; padding: 10px; margin-bottom: 20px;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+    {% else %}
+    {% block login_content %}{% endblock %}
+    {% endif %}
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

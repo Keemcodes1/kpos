@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Payment Selection - KPOS{% endblock %}
+{% block header %}Complete Payment{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="color: #6366f1;">Total Due: UGX {{ sale.total_amount|intcomma }}</h2>
+        <p style="color: grey;">Transaction ID: {{ sale.transaction_id }}</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        <!-- Mobile Money -->
+        <div class="card"
+            style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"
+            onclick="selectPayment('mtn')">
+            <h3>MTN MoMo</h3>
+            <p>Dial *165#</p>
+        </div>
+
+        <div class="card"
+            style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"
+            onclick="selectPayment('airtel')">
+            <h3>Airtel Money</h3>
+            <p>Dial *185#</p>
+        </div>
+
+        <!-- Cards -->
+        <div class="card"
+            style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"
+            onclick="selectPayment('card')">
+            <h3>Credit/Debit Card</h3>
+            <p>Visa / MasterCard</p>
+        </div>
+
+        <!-- Online -->
+        <div class="card"
+            style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: all 0.2s;"
+            onclick="selectPayment('paypal')">
+            <h3>PayPal</h3>
+            <p>Online Payment</p>
+        </div>
+    </div>
+
+    <div id="paymentInstructions"
+        style="margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px; display: none;">
+        <h3 id="selectedMethodTitle">Instructions</h3>
+        <p id="selectedMethodText">Please select a payment method.</p>
+        <button class="btn btn-primary" onclick="confirmPayment()" style="width: 100%; margin-top: 10px;">Confirm
+            Payment</button>
+    </div>
+</div>
+
+<script>
+    function selectPayment(method) {
+        const instructionDiv = document.getElementById('paymentInstructions');
+        const title = document.getElementById('selectedMethodTitle');
+        const text = document.getElementById('selectedMethodText');
+
+        instructionDiv.style.display = 'block';
+
+        switch (method) {
+            case 'mtn':
+                title.innerText = 'MTN Mobile Money';
+                text.innerText = 'Please send UGX {{ sale.total_amount }} to Merchant Code 123456 using *165#.';
+                break;
+            case 'airtel':
+                title.innerText = 'Airtel Money';
+                text.innerText = 'Please send UGX {{ sale.total_amount }} to Merchant Code 654321 using *185#.';
+                break;
+            case 'card':
+                title.innerText = 'Card Payment';
+                text.innerText = 'Redirecting to secure card gateway... (Mock)';
+                break;
+            case 'paypal':
+                title.innerText = 'PayPal';
+                text.innerText = 'Redirecting to PayPal... (Mock)';
+                break;
+        }
+    }
+
+    function confirmPayment() {
+        alert('Payment Recorded! Redirecting to Receipt...');
+        window.location.href = "{% url 'dashboard' %}"; // In real app, goes to receipt view
+    }
+</script>
+{% endblock %}
